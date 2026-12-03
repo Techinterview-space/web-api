@@ -104,7 +104,7 @@ public class AiProviderDiagnosticsTests
             Assert.Equal("default-model", model);
 
             using var body = JsonDocument.Parse(await request.Content.ReadAsStringAsync(token));
-            Assert.Equal(0.7, body.RootElement.GetProperty("temperature").GetDouble());
+            Assert.False(body.RootElement.TryGetProperty("temperature", out _));
             var messages = body.RootElement.GetProperty("messages");
             Assert.Equal("system", messages[0].GetProperty("role").GetString());
             Assert.Equal("A business prompt", messages[0].GetProperty("content").GetString());

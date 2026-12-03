@@ -9,7 +9,4 @@ public record ChatGptRequest
 
     [JsonPropertyName("messages")]
     public List<ChatGptMessage> Messages { get; set; }
-
-    [JsonPropertyName("temperature")]
-    public double Temperature { get; set; } = 0.7;
 }

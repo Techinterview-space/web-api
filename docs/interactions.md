@@ -48,7 +48,7 @@ Bot configuration (`TelegramBotConfiguration`) is read from the database, cached
 
 ### AI
 
-- **OpenAI** — `OpenAI:ApiKey` / `BaseUrl` / `DefaultModel`. Owner: `Infrastructure/Ai/ChatGpt/`.
+- **OpenAI** — `OpenAI:ApiKey` / `BaseUrl` / `DefaultModel`. Requests omit `temperature` so each model uses its default. Owner: `Infrastructure/Ai/ChatGpt/`.
 - **Claude (Anthropic)** — `Claude:ApiKey` / `BaseUrl` / `DefaultModel`. Owner: `Infrastructure/Ai/Claude/`.
 - Provider selection: `IAiProviderFactory` (`Infrastructure/Ai/AiProviderFactory.cs`); `IArtificialIntellectService` (`Infrastructure/Services/AiServices/`) is the high-level entry point.
 
