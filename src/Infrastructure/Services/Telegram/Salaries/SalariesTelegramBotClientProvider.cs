@@ -8,13 +8,16 @@ namespace Infrastructure.Services.Telegram.Salaries;
 public class SalariesTelegramBotClientProvider : ISalariesTelegramBotClientProvider
 {
     private readonly ITelegramBotConfigurationService _botConfigurationService;
+    private readonly IHttpClientFactory _httpClientFactory;
     private readonly ILogger<SalariesTelegramBotClientProvider> _logger;
 
     public SalariesTelegramBotClientProvider(
         ITelegramBotConfigurationService botConfigurationService,
+        IHttpClientFactory httpClientFactory,
         ILogger<SalariesTelegramBotClientProvider> logger)
     {
         _botConfigurationService = botConfigurationService;
+        _httpClientFactory = httpClientFactory;
         _logger = logger;
     }
 
@@ -41,6 +44,6 @@ public class SalariesTelegramBotClientProvider : ISalariesTelegramBotClientProvi
             return null;
         }
 
-        return new TelegramBotClient(config.Token);
+        return new TelegramBotClient(config.Token, _httpClientFactory.CreateClient("Telegram"));
     }
 }

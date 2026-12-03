@@ -52,6 +52,8 @@ public static class ServiceRegistration
             .AddTransient<ICorrelationIdAccessor, CorrelationIdAccessor>()
             .AddScoped<IHttpContext, AppHttpContext>()
             .AddScoped<IAuthorization, AuthorizationService>()
+            .AddSingleton(TimeProvider.System)
+            .AddSingleton<ExternalRequestJournal>()
             .AddScoped<IGlobal, Global>()
             .AddScoped<IMarkdownToHtmlGenerator, MarkdownToHtmlGenerator>()
             .AddScoped<IPdf, QuestPdfBasedRender>()

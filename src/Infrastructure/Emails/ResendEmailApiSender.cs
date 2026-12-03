@@ -14,13 +14,16 @@ public class ResendEmailApiSender : IEmailApiSender
 
     public ResendEmailApiSender(
         IConfiguration configuration,
+        IHttpClientFactory httpClientFactory,
         ILogger<ResendEmailApiSender> logger)
     {
         _logger = logger;
         var apiKey = configuration["ResendComApiKey"]
             ?? throw new InvalidOperationException("ResendComApiKey configuration is missing");
 
-        _client = ResendClient.Create(apiKey);
+        _client = ResendClient.Create(
+            new ResendClientOptions { ApiToken = apiKey },
+            httpClientFactory.CreateClient("Resend"));
     }
 
     public async Task SendAsync(

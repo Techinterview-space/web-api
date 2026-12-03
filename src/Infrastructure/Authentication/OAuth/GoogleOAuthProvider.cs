@@ -44,7 +44,7 @@ public class GoogleOAuthProvider : IOAuthProvider
         var clientSecret = _configuration["OAuth:Google:ClientSecret"];
         redirectUri ??= _configuration["OAuth:Google:RedirectUri"];
 
-        using var client = _httpClientFactory.CreateClient();
+        using var client = _httpClientFactory.CreateClient("Google OAuth");
         var content = new FormUrlEncodedContent(new Dictionary<string, string>
         {
             ["code"] = code,
@@ -63,7 +63,7 @@ public class GoogleOAuthProvider : IOAuthProvider
 
     public async Task<OAuthUserInfo> GetUserInfoAsync(string accessToken)
     {
-        using var client = _httpClientFactory.CreateClient();
+        using var client = _httpClientFactory.CreateClient("Google OAuth");
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
 
         var response = await client.GetAsync(UserInfoEndpoint);

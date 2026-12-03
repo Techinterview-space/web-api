@@ -1,3 +1,4 @@
+using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using Domain.Entities.Telegram;
@@ -19,7 +20,7 @@ public class GithubProfileBotProviderTests
     {
         _configService = new Mock<ITelegramBotConfigurationService>();
         var logger = new Mock<ILogger<GithubProfileBotProvider>>();
-        _provider = new GithubProfileBotProvider(_configService.Object, logger.Object);
+        _provider = new GithubProfileBotProvider(_configService.Object, Mock.Of<IHttpClientFactory>(), logger.Object);
     }
 
     [Fact]

@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using Infrastructure.Services.Correlation;
+using Infrastructure.Services.Http;
 using Microsoft.Extensions.Configuration;
 using Serilog;
 using Serilog.Core;
@@ -38,7 +39,9 @@ public class ElkSerilog
         try
         {
             return new LoggerConfiguration()
-                .WriteTo.Elasticsearch(ElasticsearchSinkOptions())
+                .WriteTo.Logger(settings => settings
+                    .Filter.ByExcluding(_ => ExternalRequestJournal.IsWriting)
+                    .WriteTo.Elasticsearch(ElasticsearchSinkOptions()))
                 .WriteTo.Console()
                 .Enrich.WithProperty("Environment", "prod")
                 .Enrich.With(new CorrelationIdEnricher())

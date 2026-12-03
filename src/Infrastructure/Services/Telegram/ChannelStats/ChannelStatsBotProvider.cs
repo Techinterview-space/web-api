@@ -7,13 +7,16 @@ namespace Infrastructure.Services.Telegram.ChannelStats;
 public class ChannelStatsBotProvider : IChannelStatsBotProvider
 {
     private readonly ITelegramBotConfigurationService _botConfigurationService;
+    private readonly IHttpClientFactory _httpClientFactory;
     private readonly ILogger<ChannelStatsBotProvider> _logger;
 
     public ChannelStatsBotProvider(
         ITelegramBotConfigurationService botConfigurationService,
+        IHttpClientFactory httpClientFactory,
         ILogger<ChannelStatsBotProvider> logger)
     {
         _botConfigurationService = botConfigurationService;
+        _httpClientFactory = httpClientFactory;
         _logger = logger;
     }
 
@@ -37,6 +40,6 @@ public class ChannelStatsBotProvider : IChannelStatsBotProvider
             return null;
         }
 
-        return new TelegramBotClient(config.Token);
+        return new TelegramBotClient(config.Token, _httpClientFactory.CreateClient("Telegram"));
     }
 }

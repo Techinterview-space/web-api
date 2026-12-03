@@ -22,4 +22,8 @@ public record ChatGptMessage
 
     [JsonPropertyName("content")]
     public string Content { get; set; }
+
+    [JsonPropertyName("refusal")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string Refusal { get; set; }
 }

@@ -84,6 +84,8 @@ PostgreSQL via `Npgsql.EntityFrameworkCore.PostgreSQL`. Entity configuration liv
 
 Serilog with the Elasticsearch sink. Configured in `src/Web.Api/Services/Logging/ElkSerilog.cs` via `_configuration.GetConnectionString("Elasticsearch")`. The `CorrelationIdMiddleware` injects a request id into the log scope for every request.
 
+The external request journal uses independent database scopes so a caller's transaction cannot roll back the outbound attempt. The admin API omits payloads from list results and fetches them on detail requests. Coravel prunes journal entries in batches every hour.
+
 ## Deployment
 
 Deploys are triggered by pushes to `main`:
