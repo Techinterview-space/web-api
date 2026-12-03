@@ -4,6 +4,7 @@ using Domain.Entities.ChannelStats;
 using Domain.Entities.Companies;
 using Domain.Entities.CSV;
 using Domain.Entities.Currencies;
+using Domain.Entities.ExternalRequests;
 using Domain.Entities.Github;
 using Domain.Entities.HistoricalRecords;
 using Domain.Entities.Interviews;
@@ -132,6 +133,8 @@ public class DatabaseContext : DbContext
     public DbSet<Vacancy> Vacancies { get; set; }
 
     public DbSet<VacancyHistory> VacancyHistoryRecords { get; set; }
+
+    public DbSet<ExternalRequestLog> ExternalRequestLogs { get; set; }
 
     public async Task SaveAsync<TEntity>(
         IReadOnlyCollection<TEntity> entities)

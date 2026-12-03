@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
@@ -15,15 +16,18 @@ namespace Infrastructure.Services.Github;
 public class GithubGraphQlService : IGithubGraphQLService, IDisposable
 {
     private readonly IGithubPersonalUserTokenService _githubPersonalUserTokenService;
+    private readonly IHttpClientFactory _httpClientFactory;
     private readonly ILogger<GithubGraphQlService> _logger;
 
     private GraphQLHttpClient _client;
 
     public GithubGraphQlService(
         IGithubPersonalUserTokenService githubPersonalUserTokenService,
+        IHttpClientFactory httpClientFactory,
         ILogger<GithubGraphQlService> logger)
     {
         _githubPersonalUserTokenService = githubPersonalUserTokenService;
+        _httpClientFactory = httpClientFactory;
         _logger = logger;
     }
 
@@ -576,7 +580,10 @@ public class GithubGraphQlService : IGithubGraphQLService, IDisposable
 
         var token = await _githubPersonalUserTokenService.GetTokenAsync(cancellationToken);
 
-        _client = new GraphQLHttpClient("https://api.github.com/graphql", new NewtonsoftJsonSerializer());
+        _client = new GraphQLHttpClient(
+            options => options.EndPoint = new Uri("https://api.github.com/graphql"),
+            new NewtonsoftJsonSerializer(),
+            _httpClientFactory.CreateClient("GitHub GraphQL"));
         _client.HttpClient.DefaultRequestHeaders.Add("Authorization", $"bearer {token}");
         _client.HttpClient.DefaultRequestHeaders.Add("User-Agent", "techinterview.space");
 

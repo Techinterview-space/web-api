@@ -42,7 +42,7 @@ public class GitHubOAuthProvider : IOAuthProvider
         var clientSecret = _configuration["OAuth:GitHub:ClientSecret"];
         redirectUri ??= _configuration["OAuth:GitHub:RedirectUri"];
 
-        using var client = _httpClientFactory.CreateClient();
+        using var client = _httpClientFactory.CreateClient("GitHub OAuth");
         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
         var content = new FormUrlEncodedContent(new Dictionary<string, string>
@@ -62,7 +62,7 @@ public class GitHubOAuthProvider : IOAuthProvider
 
     public async Task<OAuthUserInfo> GetUserInfoAsync(string accessToken)
     {
-        using var client = _httpClientFactory.CreateClient();
+        using var client = _httpClientFactory.CreateClient("GitHub OAuth");
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
         client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("TechInterview", "1.0"));
 

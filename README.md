@@ -33,6 +33,12 @@ URLs:
 
 The first run will pull and apply EF Core migrations automatically (`AppInitializeService.MigrateAsync`).
 
+## AI request cost estimates
+
+`src/Web.Api/appsettings.json` defines `AiPricing` in USD per million tokens. Use `AiPricing:{Provider}:{Model}:{Tier}` to add or update rates for a model. Set `Input` and `Output` and include the applicable `CachedInput`, `ShortCacheWrite`, and `LongCacheWrite` rates. Set `MaxInputTokens` if the rate applies only up to a context threshold. Map model aliases under `AiPricing:Aliases:{Provider}` and update `AiPricing:Version` when changing the rates. The journal stores the estimate and rate version with the request. Requests with missing token data or pricing display an unknown cost.
+
+Use the published [OpenAI API rates](https://developers.openai.com/api/docs/pricing) and [Claude API rates](https://platform.claude.com/docs/en/about-claude/pricing) to maintain these settings.
+
 ## Build, lint, test
 
 ```bash

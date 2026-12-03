@@ -18,6 +18,7 @@ public static class ScheduleConfig
         services
             .AddScheduler()
             .AddTransient<RefetchServiceCurrenciesJob>()
+            .AddTransient<ExternalRequestLogCleanupJob>()
             .AddTransient<TelegramSalariesRegularStatsUpdateJob>()
             .AddTransient<SalariesSubscriptionPublishMessageJob>()
             .AddTransient<SalariesAiAnalysisSubscriptionWeeklyJob>()
@@ -35,6 +36,11 @@ public static class ScheduleConfig
         var isDebuggerAttached = Debugger.IsAttached;
         app.ApplicationServices.UseScheduler((scheduler) =>
         {
+            scheduler
+                .Schedule<ExternalRequestLogCleanupJob>()
+                .Hourly()
+                .PreventOverlapping(nameof(ExternalRequestLogCleanupJob));
+
             scheduler
                 .Schedule<RefetchServiceCurrenciesJob>()
                 .DailyAt(6, 0)

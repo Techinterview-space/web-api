@@ -10,11 +10,17 @@ External systems this service depends on at runtime, with the file that owns eac
 | Telegram Bot API | Long-poll (no inbound webhook) | Both bots pull updates over the outbound HTTP connection initiated by `AppInitializeService`. |
 | Telegram (channel-stats) | `POST /api/integrations/telegram/...` (`Features/ChannelStats/Webhook/`) | Webhook for monitored channels. |
 | SendGrid (legacy) | `POST` against the controllers in `Features/Webhooks/` modelled by `SendgridEventItem`. | Email-event webhook scaffolding. |
+| Admin | `GET /api/admin/external-requests`, `GET /api/admin/external-requests/{id}` | Filtered request journal, estimated cost summary and retained payloads. Admin role required. |
+| Admin | `POST /api/admin/ai-test` | Sends one diagnostic message to OpenAI or Claude with the configured credentials and optional model ID. Admin role required. |
 | Health probes | `GET /health` | Custom JSON response built by `HealthCheckCustomResponse.WriteAsync`. |
 | Sitemap / RSS | `GET /sitemaps/...`, `GET /api/companies/reviews/recent.rss` | Anonymous. |
 | Agent discovery | `GET /.well-known/oauth-protected-resource` | Anonymous. RFC 9728 metadata describing the API as a protected resource and pointing at the authorization server (`OAuth:Jwt:Issuer`). Owner: `Features/WellKnown/WellKnownController.cs`. |
 
 ## Outbound
+
+The API journals outbound HTTP attempts for OpenAI, Claude, the currency feed, OAuth, GitHub GraphQL, Telegram, Resend, S3 and Elasticsearch. The shared HTTP handler records an attempt before sending it and completes the row after receiving a response or transport error. An SDK diagnostic listener captures requests from clients outside that handler, including Elasticsearch startup, and drains a bounded queue after migrations run.
+
+The journal stores bounded, redacted textual payloads. Binary files, unsafe streaming bodies and Elasticsearch bulk log documents use content metadata. AI response fields are parsed for provider-reported token usage and a versioned USD estimate. A missing estimate stays empty. The admin cost summary counts these requests separately.
 
 ### Persistence and search
 
@@ -60,6 +66,7 @@ Defined in `src/Web.Api/Setup/ScheduleConfig.cs`. All jobs use `PreventOverlappi
 
 | Job | Trigger |
 |---|---|
+| `ExternalRequestLogCleanupJob` | Every hour. Deletes entries after one calendar month in UTC. |
 | `RefetchServiceCurrenciesJob` | Daily 06:00; runs once at startup. |
 | `SalariesHistoricalDataJob` | Daily 13:00. |
 | `SalariesHistoricalDataBackfillJob` | Every 15 minutes. |

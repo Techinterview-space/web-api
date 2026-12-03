@@ -7,13 +7,16 @@ namespace Infrastructure.Services.Telegram.GithubProfile;
 public class GithubProfileBotProvider : IGithubProfileBotProvider
 {
     private readonly ITelegramBotConfigurationService _botConfigurationService;
+    private readonly IHttpClientFactory _httpClientFactory;
     private readonly ILogger<GithubProfileBotProvider> _logger;
 
     public GithubProfileBotProvider(
         ITelegramBotConfigurationService botConfigurationService,
+        IHttpClientFactory httpClientFactory,
         ILogger<GithubProfileBotProvider> logger)
     {
         _botConfigurationService = botConfigurationService;
+        _httpClientFactory = httpClientFactory;
         _logger = logger;
     }
 
@@ -41,6 +44,6 @@ public class GithubProfileBotProvider : IGithubProfileBotProvider
             return null;
         }
 
-        return new TelegramBotClient(config.Token);
+        return new TelegramBotClient(config.Token, _httpClientFactory.CreateClient("Telegram"));
     }
 }

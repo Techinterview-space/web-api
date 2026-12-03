@@ -11,6 +11,7 @@ public record ClaudeRequest
     public int MaxTokens { get; set; }
 
     [JsonPropertyName("system")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string SystemPrompt { get; set; }
 
     [JsonPropertyName("messages")]

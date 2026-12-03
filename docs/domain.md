@@ -27,6 +27,7 @@ The `Domain` project (`src/Domain/`) is pure: no I/O, no EF Core, no ASP.NET. It
 | AI analysis | `Domain/Entities/StatData/`, `Domain/Entities/Companies/`, `Domain/Entities/Prompts/` | `AiAnalysisRecord`, `CompanyOpenAiAnalysis`, `OpenAiPrompt`. |
 | GitHub profiles | `Domain/Entities/Github/` | `GithubProfile`, processing job queue, bot chat history, personal access tokens. |
 | Telegram | `Domain/Entities/Telegram/` | Bot configurations, user settings, raw update log, inline replies, salary bot messages, channel-stats domain (`MonitoredChannel`, `ChannelPost`, `MonthlyStatsRun`). |
+| External requests | `Domain/Entities/ExternalRequests/` | `ExternalRequestLog` records the outbound attempt, its result and any reported AI token usage and estimated cost. Its UTC expiry is one calendar month after the attempt started. |
 | Currencies | `Domain/Entities/Currencies/` | `CurrenciesCollection` snapshots fetched from the National Bank of Kazakhstan XML feed. |
 | CSV exports | `Domain/Entities/CSV/` | `UserCsvDownload` audit. |
 | Historical records | `Domain/Entities/HistoricalRecords/` | Salary historical data templates and records. |

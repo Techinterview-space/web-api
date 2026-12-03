@@ -34,7 +34,7 @@ public class CurrenciesHttpService : ICurrenciesHttpService
 
         try
         {
-            var client = _httpClientFactory.CreateClient();
+            var client = _httpClientFactory.CreateClient("National Bank");
             var xmlContent = await client.GetStringAsync(currenciesUrl, cancellationToken);
             var xdoc = XDocument.Parse(xmlContent);
 
