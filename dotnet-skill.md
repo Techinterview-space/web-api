@@ -1194,11 +1194,7 @@ Enforce via `Directory.Build.props` with `standard.ruleset`. Warnings are treate
 
 ## Database Migrations
 
-**NEVER generate or modify migrations automatically.** Migrations are created manually.
-
-- Never modify `*DatabaseContextModelSnapshot.cs` files
-- Never create/modify files in `Infrastructure/Migrations/`
-- When changing entity models, inform the developer to run: `dotnet ef migrations add <Name>`
+When an entity model change requires a migration, follow the [EF Core migration workflow](docs/gotchas.md#ef-core-migration-workflow).
 
 ---
 

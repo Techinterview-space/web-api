@@ -65,6 +65,5 @@ var fakeCurrentUser = new FakeCurrentUser(user);
 
 ## Caveats
 
-- **CI .NET SDK mismatch** — `.github/workflows/test.yml` pins `dotnet-version: 9.0.100`, but the solution targets `net10.0` (`*.csproj`). The roll-forward usually picks up the installed `net10.0` runtime, but if CI fails with a target-framework error, the SDK pin is the first thing to update.
 - **Build warnings are errors** — `<TreatWarningsAsErrors>true</TreatWarningsAsErrors>` is enforced outside Visual Studio (`src/Directory.Build.props`). StyleCop violations fail the build, which means they fail the test job.
 - **Mocked database is forbidden** — the integration we care about is the EF Core query translation, not method dispatch.

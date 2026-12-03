@@ -15,7 +15,7 @@ jobs:
       - name: Backend build and test
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: "9.0.100"
+          dotnet-version: "11.0.x"
       - name: Install dependencies
         run: dotnet restore ${{env.solution-file}}
       - name: Test

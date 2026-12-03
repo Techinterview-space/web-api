@@ -76,7 +76,7 @@ Two long-running components run inside the API process:
 
 ## Persistence
 
-PostgreSQL via `Npgsql.EntityFrameworkCore.PostgreSQL`. Entity configuration lives in `src/Infrastructure/Database/Config/` and is applied via `ApplyConfigurationsFromAssembly` in `OnModelCreating`. Migrations live in `src/Infrastructure/Migrations/` and are authored by hand — agents must not generate or modify them.
+PostgreSQL via `Npgsql.EntityFrameworkCore.PostgreSQL`. Entity configuration lives in `src/Infrastructure/Database/Config/` and is applied via `ApplyConfigurationsFromAssembly` in `OnModelCreating`. Migrations live in `src/Infrastructure/Migrations/`. Follow the [EF Core migration workflow](gotchas.md#ef-core-migration-workflow) after changing the schema model.
 
 `DatabaseContext.OnBeforeSaving` updates `IHasDates` timestamps automatically. The in-memory test context skips the create timestamp branch when one is already set so test fakes can pin dates.
 
@@ -91,6 +91,6 @@ Deploys are triggered by pushes to `main`:
 1. `.github/workflows/deploy.yml` `build` job — `sed`-substitutes secrets into `src/Web.Api/appsettings.Production.json`, builds the Docker image from `src/Dockerfile`, and pushes it to a DigitalOcean container registry.
 2. `deploy-ssh` job — SCPs `docker-compose.deploy.yml` to the deploy host and runs `docker-compose pull && docker-compose up -d`.
 
-The runtime image is `mcr.microsoft.com/dotnet/aspnet:10.0`. The container loads a self-signed `aspnetapp.pfx` and listens on `5001` (HTTPS) and `5000` (HTTP).
+The runtime image is `mcr.microsoft.com/dotnet/aspnet:11.0`. The container loads a self-signed `aspnetapp.pfx` and listens on `5001` (HTTPS) and `5000` (HTTP).
 
 The `manifests/` directory contains Kubernetes deployment YAML referencing an `intranet` namespace and image placeholders (`{api-image}`, `{frontend-image}`). These are not used by the current deployment pipeline; the active path is the docker-compose flow above. Treat `manifests/` as legacy until the team confirms otherwise.

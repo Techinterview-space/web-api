@@ -9,7 +9,7 @@ Backend API for [techinterview.space](https://techinterview.space) — interview
 
 ## Prerequisites
 
-- .NET 10 SDK ([download](https://dotnet.microsoft.com/en-us/download/dotnet/10.0))
+- .NET 11 SDK ([download](https://dotnet.microsoft.com/en-us/download/dotnet/11.0))
 - Docker Desktop (or any Docker Engine + `docker-compose`)
 - An IDE that understands `.sln`: Rider, Visual Studio, or VS Code with the C# extension
 - macOS, Linux, or Windows

@@ -200,16 +200,16 @@ src/
 ## Technology Stack
 
 ### Core Framework
-- **.NET 10** (Target Framework: `net10.0`)
+- **.NET 11** (Target Framework: `net11.0`)
 - **C# Latest** (Language version: latest)
 
 ### Database
 - **PostgreSQL** 13 (via Docker)
-- **Entity Framework Core** 10.0.1
+- **Entity Framework Core** 10.0.15
 - **Npgsql.EntityFrameworkCore.PostgreSQL** 10.0.0
 
 ### Web Server
-- **ASP.NET Core** 10.0.0
+- **ASP.NET Core** 11.0.0
 - **Kestrel** (default web server)
 
 ### Infrastructure
@@ -482,17 +482,7 @@ Entity configurations use Fluent API:
 
 **Location:** `src/Infrastructure/Migrations/`
 
-⚠️ **IMPORTANT:** Migrations are manually generated and should NOT be modified directly.
-
-**Migration Generation:**
-```powershell
-./add-migration.ps1 <MigrationName>
-```
-
-Or using EF CLI:
-```bash
-dotnet ef migrations add <MigrationName> --project Infrastructure --startup-project Web.Api
-```
+Follow the [EF Core migration workflow](docs/gotchas.md#ef-core-migration-workflow) to generate a migration.
 
 ### Database Methods
 
@@ -1160,7 +1150,7 @@ await _context.DoWithinTransactionAsync<TResult>(
 ### Prerequisites
 
 1. **Docker Desktop** - Required for running infrastructure
-2. **.NET 10 SDK** - Development framework
+2. **.NET 11 SDK** - Development framework
 3. **IDE** - Visual Studio, Rider, or VS Code
 4. **PostgreSQL Client** - For database management (optional)
 
@@ -1229,19 +1219,7 @@ dotnet test Web.Api.Tests
 
 ### Database Migrations
 
-**Create Migration:**
-```powershell
-./add-migration.ps1 <MigrationName>
-```
-
-**Or using EF CLI:**
-```bash
-dotnet ef migrations add <MigrationName> \
-  --project Infrastructure \
-  --startup-project Web.Api
-```
-
-⚠️ **IMPORTANT:** Do not modify migration files or DbContext snapshots manually.
+Follow the [EF Core migration workflow](docs/gotchas.md#ef-core-migration-workflow).
 
 ### Code Quality
 
@@ -1357,7 +1335,7 @@ docker-compose -f docker-compose.deploy.yml up -d --build
 ### Important Notes
 
 1. **No Microservices:** This is a monolithic application
-2. **Migration Restrictions:** Do not generate or modify migrations manually
+2. **Migrations:** Follow the [EF Core migration workflow](docs/gotchas.md#ef-core-migration-workflow)
 3. **Code Style:** Always follow `standard.ruleset`
 4. **Build Verification:** Run `dotnet build` after all changes
 5. **Testing:** Use xUnit framework
@@ -1383,4 +1361,4 @@ docker-compose -f docker-compose.deploy.yml up -d --build
 
 *Document Version: 1.0*
 *Last Updated: January 2026*
-*Framework: .NET 10*
+*Framework: .NET 11*

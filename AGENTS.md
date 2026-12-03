@@ -7,7 +7,7 @@
 You are working in a production .NET backend (`web-api`) for techinterview.space. Treat this repository as live infrastructure: changes ship to production from `main` via the SSH-based docker-compose pipeline in `.github/workflows/deploy.yml`.
 
 Hard rules:
-- Do not generate, edit, or delete EF Core migrations or `*DatabaseContextModelSnapshot.cs`. Migrations are authored by hand. If a model change requires one, say so and stop.
+- Create EF Core migrations only with `dotnet ef migrations add`. Keep generated migration files and `*DatabaseContextModelSnapshot.cs` exactly as produced by EF Core, and preserve existing migrations. See [the migration workflow](docs/gotchas.md#ef-core-migration-workflow).
 - Do not change `EnableLegacyTimestampBehavior` (set in `src/Web.Api/Setup/DatabaseConfig.cs`).
 - Do not introduce mocks for the `DatabaseContext`. Use `InMemoryDatabaseContext` or `SqliteContext` from `src/TestUtils/Db/`.
 - Build failures are lint failures: StyleCop and CA rules in `src/standard.ruleset` are enforced as errors via `<TreatWarningsAsErrors>true</TreatWarningsAsErrors>` in `src/Directory.Build.props`.
@@ -99,4 +99,4 @@ The full explanations live in `docs/gotchas.md`. The ones most likely to trip yo
 - Soft-delete is manual: filter with `.Active()` from `ContextExtensions`.
 - `AllAsync()` returns untracked entities.
 - Production secrets are `sed`-substituted into `appsettings.Production.json` by CI.
-- CI pins .NET SDK 9.0.100 even though projects target `net10.0`.
+- CI uses the .NET 11 SDK to build and test projects targeting `net11.0`.
